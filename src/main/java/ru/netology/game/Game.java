@@ -1,8 +1,6 @@
 package ru.netology.game;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 
 public class Game {
 
@@ -15,7 +13,7 @@ public class Game {
 
     public Player findByName(String name) {
         for (String key : players.keySet()) {
-            if (key == name) {
+            if (key.equals(name)) {
                 return players.get(key);
             }
         }
