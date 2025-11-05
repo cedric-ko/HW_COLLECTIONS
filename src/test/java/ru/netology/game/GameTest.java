@@ -99,7 +99,7 @@ public class GameTest {
         game.register(player3);
         game.register(player4);
 
-        Assertions.assertEquals(1,game.round("Gonna Break U", "Настенька"));
+        Assertions.assertEquals(1, game.round("Gonna Break U", "Настенька"));
     }
 
     @Test
@@ -107,7 +107,7 @@ public class GameTest {
         game.register(player1);
         game.register(player2);
 
-        Assertions.assertEquals(2,game.round("voxpuibr", "Scar666"));
+        Assertions.assertEquals(2, game.round("voxpuibr", "Scar666"));
     }
 
     @Test
@@ -115,7 +115,7 @@ public class GameTest {
         game.register(player2);
         game.register(player5);
 
-        Assertions.assertEquals(0,game.round("voxpuibr", "Scar666"));
+        Assertions.assertEquals(0, game.round("voxpuibr", "Scar666"));
     }
 
     @Test
