@@ -17,14 +17,13 @@ public class GameTest {
     Player player5 = new Player(789, "Scar666", 85);
 
     Game game = new Game();
-    List<Player> playerList = new ArrayList<>();
 
     // проверка регистрации игроков
     @Test
     public void shouldRegisterOnePlayer() { // должен зарегистрировать одного игрока
         game.register(player1);
 
-        Assertions.assertEquals(1, game.playerList.size());
+        Assertions.assertEquals(1, game.players.size());
     }
 
     @Test
@@ -32,16 +31,16 @@ public class GameTest {
         game.register(player1);
         game.register(player2);
 
-        Assertions.assertEquals(2, game.playerList.size());
+        Assertions.assertEquals(2, game.players.size());
     }
 
     @Test
-    public void shouldRegisterRegisteredPlayer() { // должен зарегистрировать зарегистрированного игрока,
+    public void shouldReRegisterRegisteredPlayer() { // должен переписать зарегистрированного игрока,
         // так как отсутствует ограничение
         game.register(player1);
-        game.register(player1);
+        game.register(player5);
 
-        Assertions.assertEquals(2, game.playerList.size());
+        Assertions.assertEquals(1, game.players.size());
     }
 
     // проверка поиска по имени
@@ -51,20 +50,8 @@ public class GameTest {
         game.register(player2);
         game.register(player3);
         game.register(player4);
-        game.register(player5);
 
         Assertions.assertEquals(player3, game.findByName("Настенька"));
-    }
-
-    @Test
-    public void shouldFindFirstOfSameNames() { // поиск первого из одинаковых имён
-        game.register(player1);
-        game.register(player2);
-        game.register(player3);
-        game.register(player4);
-        game.register(player5);
-
-        Assertions.assertEquals(player1, game.findByName("Scar666"));
     }
 
     @Test
@@ -73,7 +60,6 @@ public class GameTest {
         game.register(player2);
         game.register(player3);
         game.register(player4);
-        game.register(player5);
 
         Assertions.assertThrows(NotRegisteredException.class, () -> {
             game.findByName("cedric_k");
@@ -86,7 +72,6 @@ public class GameTest {
         game.register(player2);
         game.register(player3);
         game.register(player4);
-        game.register(player5);
 
         Assertions.assertThrows(NotRegisteredException.class, () -> {
             game.findByName("scar666");
@@ -99,7 +84,7 @@ public class GameTest {
         game.register(player3);
         game.register(player4);
 
-        Assertions.assertEquals(1,game.round("Gonna Break U", "Настенька"));
+        Assertions.assertEquals(1, game.round("Gonna Break U", "Настенька"));
     }
 
     @Test
@@ -107,7 +92,7 @@ public class GameTest {
         game.register(player1);
         game.register(player2);
 
-        Assertions.assertEquals(2,game.round("voxpuibr", "Scar666"));
+        Assertions.assertEquals(2, game.round("voxpuibr", "Scar666"));
     }
 
     @Test
@@ -115,7 +100,7 @@ public class GameTest {
         game.register(player2);
         game.register(player5);
 
-        Assertions.assertEquals(0,game.round("voxpuibr", "Scar666"));
+        Assertions.assertEquals(0, game.round("voxpuibr", "Scar666"));
     }
 
     @Test

@@ -1,21 +1,22 @@
 package ru.netology.game;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public class Game {
 
-    List<Player> playerList = new ArrayList<>();
+    HashMap<String, Player> players = new HashMap();
 
 
     public void register(Player player) {
-        playerList.add(player);
+        players.put(player.getName(), player);
     }
 
     public Player findByName(String name) {
-        for (Player player : playerList) {
-            if (player.getName() == name) {
-                return player;
+        for (String key : players.keySet()) {
+            if (key == name) {
+                return players.get(key);
             }
         }
         throw new NotRegisteredException(
